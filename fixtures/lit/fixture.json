@@ -14,5 +14,17 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "index.html": "<body><acme-app></acme-app></body>\n",
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {\n    \"lit\": \"^3.2.0\"\n  },\n  \"devDependencies\": {\n    \"vite\": \"^5.4.0\"\n  }\n}\n",
+    "src/components/acme-button.ts": "@customElement(\"acme-button\")\nexport class AcmeButton extends LitElement {\n  render() {\n    return html`<button class=\"btn\">Lit button label</button>`;\n  }\n}\n",
+    "src/pages/home-page.ts": "@customElement(\"home-page\")\nexport class HomePage extends LitElement {\n  render() {\n    return html`<h1 class=\"title\">Lit home headline</h1>`;\n  }\n}\n"
+  },
+  "production": {
+    "dist/index.html": "<body><acme-app></acme-app></body>\n"
+  },
+  "rendered": {
+    "index.html": "<body><h1 id=\"title\" class=\"title\">Lit home headline</h1><button id=\"btn\" class=\"btn\">Lit button label</button></body>\n"
+  }
 }
