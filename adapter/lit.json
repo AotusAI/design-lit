@@ -1,0 +1,107 @@
+{
+  "id": "lit",
+  "name": "Lit and web components",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Lit elements and plain web components.",
+  "detect": {
+    "files": [
+      "src/**/*.{ts,js}",
+      "index.html",
+      "web-dev-server.config.{js,mjs}"
+    ],
+    "deps": [
+      "lit",
+      "lit-element",
+      "@lit/reactive-element"
+    ],
+    "weights": {
+      "file": 0.1,
+      "dep": 0.6
+    }
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:5173",
+    "alternatives": [
+      {
+        "when": "web-dev-server.config.{js,mjs}",
+        "command": "npx web-dev-server --node-resolve --watch",
+        "url": "http://localhost:8000"
+      },
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "src/**/*.{ts,js}"
+    ],
+    "exclude": [
+      "**/*.test.*",
+      "**/*.d.ts"
+    ],
+    "kind": "lit-element"
+  },
+  "styling": [
+    {
+      "glob": "*.{ts,js}",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/styles/tokens.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      "dist/**/*.{js,html}"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/pages/{kebab}-page.ts",
+    "indexFile": "src/pages/home-page.ts",
+    "componentFile": "src/components/{kebab}.ts",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/styles/fonts.css",
+    "motion": "css",
+    "rules": "Write a LitElement with @customElement(\"x-{kebab}\") and static styles. Fonts load in the page (fonts.css), not inside shadow roots. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    }
+  ],
+  "editRulesFile": "skills/lit-design/SKILL.md"
+}

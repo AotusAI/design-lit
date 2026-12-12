@@ -1,0 +1,18 @@
+{
+  "adapter": "lit",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/pages/home-page.ts:4"
+        },
+        {
+          "id": "btn",
+          "expect": "src/components/acme-button.ts:4"
+        }
+      ]
+    }
+  ]
+}
